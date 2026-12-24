@@ -443,7 +443,7 @@ struct ContentView: View {
                     tab.title,
                     systemImage: tab.systemImage,
                     value: tab,
-                    role: tab == .search && !usesTabletNavigation ? .search : nil
+                    role: nil // Fenging: Dock five-in-one, search not separate
                 ) {
                     tabNavigationStack(for: tab)
                 }

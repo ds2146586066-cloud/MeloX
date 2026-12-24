@@ -8,6 +8,7 @@ struct ExploreView: View {
     var showsNavigationTitle = true
 
     @State private var category = "推荐歌单"
+    @State private var source = "网易云"
     @State private var playlists: [Playlist] = []
     @State private var playlistsByCategory: [String: [Playlist]] = [:]
     @State private var phase: LoadingPhase = .loading
@@ -44,6 +45,15 @@ struct ExploreView: View {
     private var content: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 26) {
+                Picker("音源", selection: $source) {
+                    Text("网易云").tag("网易云")
+                    Text("YouTube Music").tag("YouTube Music")
+                }
+                .pickerStyle(.segmented)
+                if source == "YouTube Music" {
+                    Text("YouTube Music 入口已预留，播放引擎后续接入")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                }
                 ExploreCategoryPicker(
                     categories: categories,
                     selection: category,
